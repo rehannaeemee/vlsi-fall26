@@ -1467,6 +1467,18 @@
   .lab-subnav[data-lab-subnav="2"] a.nav-grandchild { margin-left: 24px; font-size: .76rem; }
   .lab-subnav[data-lab-subnav="2"] a { overflow-wrap: anywhere; }
 
+
+  /* Lab 04 uses the same section-card typography as the GCD labs. */
+  #lab-4 .gcd-course { margin: 18px 0 0; color: var(--muted, #526978); line-height: 1.6; }
+  #lab-4 .manual-section-card p,
+  #lab-4 .manual-section-card li { line-height: 1.75; overflow-wrap: anywhere; }
+  #lab-4 .gcd-subheading { margin: 24px 0 12px; font-size: 1.12rem; line-height: 1.5; }
+  #lab-4 .gcd-log-check { color: #b42318; font-size: 1.07rem; font-weight: 750; }
+  #lab-4 .sram-views th:first-child { width: 22%; }
+  #lab-4 code { overflow-wrap: anywhere; }
+  html[data-theme="dark"] #lab-4 .gcd-course { color: #b8c8dc; }
+  html[data-theme="dark"] #lab-4 .gcd-log-check { color: #ffb4ab; }
+
 </style>
 <style id="lab1-results-table-style">
   /* Section 7 only: result-recording tables. */
@@ -3057,47 +3069,13 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
 
           <div class="gcd-subsection-card">
   <h4 class="gcd-subheading gcd-outline-heading" id="lab-2-clock-comparison" data-topic-number="9.3">Baseline and tighter clock comparison</h4>
-  <div class="table-wrap"><table class="manual-table gcd-table gcd-comparison">
-  <thead>
-  <tr>
-  <th scope="col"><strong>Quantity</strong></th>
-  <th scope="col"><strong>Baseline</strong></th>
-  <th scope="col"><strong>Tighter clock</strong></th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr>
-  <td>Clock period and frequency</td>
-  <td></td>
-  <td></td>
-  </tr>
-  <tr>
-  <td>Worst setup slack</td>
-  <td></td>
-  <td></td>
-  </tr>
-  <tr>
-  <td>Critical startpoint and endpoint</td>
-  <td></td>
-  <td></td>
-  </tr>
-  <tr>
-  <td>Mapped cell area</td>
-  <td></td>
-  <td></td>
-  </tr>
-  <tr>
-  <td>Sequential and total cell counts</td>
-  <td></td>
-  <td></td>
-  </tr>
-  <tr>
-  <td>Power (switching, leakage, short-circuit)</td>
-  <td></td>
-  <td></td>
-  </tr>
-  </tbody>
-  </table></div>
+    <p class="results-entry-guide">
+    Open the
+    <a href="https://uetpk-my.sharepoint.com/:w:/g/personal/rehan_naeem_uet_edu_pk/IQDoCoK554wCQ6zKAULGXAD7Ae0TQ0KYXWPF9MeJMR3H81g?e=ugggah"
+       target="_blank" rel="noopener noreferrer">Word record tables for Labs 01–04</a>.
+    Complete the Lab 02 tables with your recorded results and submit the completed tables
+    with your lab report.
+  </p>
           </div>
 
           <div class="gcd-subsection-card">
@@ -3292,7 +3270,7 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
               paths, post-route setup and hold slack, area, power, and time to complete the testbench
               (cycle count × clock period). Record the clock period, timing corner, and activity
               assumptions for each design. Use the
-              <a href="#lab-3-results">Results to Record and Compare</a> table at the end of the lab for
+              <a href="#lab-3-results">Results to Record and Compare</a> Word record tables linked at the end of the lab for
               both comparisons.
             </p>
           </div>
@@ -3409,160 +3387,12 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
             compare the fastest passing run with both earlier runs. If a value is missing from the
             single-unit reports, write “Not recorded.”
           </p>
-          <div class="table-wrap" role="region" aria-labelledby="lab-3-results-heading" tabindex="0">
-            <table class="manual-table gcd-table gcd-comparison lab-3-results-table" aria-labelledby="lab-3-results-heading">
-              <thead>
-                <tr>
-                  <th id="lab-3-results-col-0" scope="col">Parameter to record</th>
-                  <th id="lab-3-results-col-1" scope="col">Single unit<br>Previous lab</th>
-                  <th id="lab-3-results-col-2" scope="col">Dual unit<br>50 MHz (Task 1)</th>
-                  <th id="lab-3-results-col-3" scope="col">Dual unit<br>Fastest pass (Task 3)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="lab-3-results-group results-subgroup">
-                  <th id="lab-3-results-group-1" scope="rowgroup" colspan="4">Run conditions</th>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-2" scope="row">Clock period (ns)</th>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-2 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-2 lab-3-results-col-2">20</td>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-2 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-3" scope="row">Target frequency (MHz)</th>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-3 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-3 lab-3-results-col-2">50</td>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-3 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-4" scope="row">Setup and hold PVT corners</th>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-4 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-4 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-1 lab-3-results-row-4 lab-3-results-col-3"></td>
-                </tr>
-              </tbody>
-              <tbody>
-                <tr class="lab-3-results-group results-subgroup">
-                  <th id="lab-3-results-group-2" scope="rowgroup" colspan="4">Simulation and performance</th>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-6" scope="row">Testbench cycle count</th>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-6 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-6 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-6 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-7" scope="row">Testbench completion time (ns)</th>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-7 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-7 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-7 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-8" scope="row">Cycle speedup vs single unit (%)*</th>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-8 lab-3-results-col-1">Reference</td>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-8 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-2 lab-3-results-row-8 lab-3-results-col-3"></td>
-                </tr>
-              </tbody>
-              <tbody>
-                <tr class="lab-3-results-group results-subgroup">
-                  <th id="lab-3-results-group-3" scope="rowgroup" colspan="4">Timing</th>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-10" scope="row">Post-synthesis critical setup path</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-10 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-10 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-10 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-11" scope="row">Post-route critical setup path</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-11 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-11 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-11 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-12" scope="row">Common path for CTS/route comparison</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-12 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-12 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-12 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-13" scope="row">Common path setup slack after CTS (ns)</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-13 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-13 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-13 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-14" scope="row">Common path setup slack after route (ns)</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-14 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-14 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-14 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-15" scope="row">Worst post-route setup slack (ns)</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-15 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-15 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-15 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-16" scope="row">Worst post-route hold slack (ns)</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-16 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-16 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-16 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-17" scope="row">Clock period at first setup failure (ns)</th>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-17 lab-3-results-col-1">—</td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-17 lab-3-results-col-2">—</td>
-                  <td headers="lab-3-results-group-3 lab-3-results-row-17 lab-3-results-col-3"></td>
-                </tr>
-              </tbody>
-              <tbody>
-                <tr class="lab-3-results-group results-subgroup">
-                  <th id="lab-3-results-group-4" scope="rowgroup" colspan="4">Area, power, and physical checks</th>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-19" scope="row">Total post-route cell area (µm²)</th>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-19 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-19 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-19 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-20" scope="row">Arbiter share of total cell area (%)</th>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-20 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-20 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-20 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-21" scope="row">Total post-route power (mW)</th>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-21 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-21 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-21 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-22" scope="row">Maximum VDD drop (mV)</th>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-22 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-22 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-22 lab-3-results-col-3"></td>
-                </tr>
-                <tr>
-                  <th id="lab-3-results-row-23" scope="row">Remaining DRC violations (count)</th>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-23 lab-3-results-col-1"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-23 lab-3-results-col-2"></td>
-                  <td headers="lab-3-results-group-4 lab-3-results-row-23 lab-3-results-col-3"></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            For each path, record its startpoint and endpoint.
-          </p>
-          <p>
-            Completion time = cycles × period.
-          </p>
-          <p>
-            *Cycle speedup (%) = ((single-unit cycles ÷ dual-unit cycles) − 1) × 100%.
+          <p class="results-entry-guide">
+            Open the
+            <a href="https://uetpk-my.sharepoint.com/:w:/g/personal/rehan_naeem_uet_edu_pk/IQDoCoK554wCQ6zKAULGXAD7Ae0TQ0KYXWPF9MeJMR3H81g?e=ugggah"
+               target="_blank" rel="noopener noreferrer">Word record tables for Labs 01–04</a>.
+            Complete the Lab 03 tables with your recorded results and submit the completed tables
+            with your lab report.
           </p>
         </section>
       </article>
@@ -3573,15 +3403,201 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
      The sidebar entry and topic numbering are generated
      automatically from this structure.
      ========================================================= -->
-<!-- LAB 04: Reserved for a future experiment. -->
-      <article class="lab-content" id="lab-4" data-lab-content="4" hidden>
-        <div class="lab-header-card">
+<!-- LAB 04: SRAM macro integration using the provided RTL and Sky130. -->
+            <!-- LAB 04: SRAM integration in a dot product accelerator. -->
+      <article class="lab-content" id="lab-4" data-lab-content="4" data-outline="document" hidden>
+        <header class="lab-header-card">
           <span class="lab-index">LAB 04</span>
-          <h2>Lab 04</h2>
-        </div>
-        <section class="manual-section-card" id="lab-4-placeholder">
-          <h3>Experiment to be announced</h3>
-          <p class="placeholder-copy">Lab 04 is reserved for a future experiment.</p>
+          <h2>SRAM Integration in a Dot Product Accelerator</h2>
+          <p class="gcd-course">
+            EE476 Introduction to VLSI Systems<br>
+            Electrical Engineering Department | UET Lahore
+          </p>
+        </header>
+        <section class="manual-section-card" id="lab-4-objective">
+          <h3 id="lab-4-objective-heading" data-topic-number="1" data-topic-target="lab-4-objective">Objective</h3>
+          <p>In this lab, we will cover how to integrate blocks beyond standard cells in VLSI designs with an example desing.</p>
+          <ul>
+            <li>Generate the SRAM macro and integrate it with the provided dot product RTL.
+            </li>
+            <li>PAR design with SRAM macros
+            </li>
+            <li>Perform the complete RTL to GDS flow and determine the maximum clock frequency without timing violations.
+          </li>
+        </ul>
+          <p>RTL implementation files and testbench files will be provided. Use SkyWater130 PDK (sky130A) with <code>[STANDARD_CELL_LIBRARY]</code>. RTL implementation is not a task in this experiment.</p>
+        </section>
+        <section class="manual-section-card" id="lab-4-background">
+          <h3 id="lab-4-background-heading" data-topic-number="2" data-topic-target="lab-4-background">Background</h3>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-2-1" data-topic-number="2.1">Macros</h4>
+          <p>Designs include black-boxed circuits called macros. Macros are custom, pre-builted logically circuit that have already gone through synthesis and PAR, and are to be integrated directly into your design. The most common custom block is SRAM, which is a dense addressable memory block used in most VLSI designs.</p>
+          <p>SRAM is treated as a hard macro block in VLSI flow. It is created separately from the standard cell libraries. The process for adding other custom, analog, or mixed signal circuits will be similar to what we use for SRAMs.</p>
+          <ul>
+            <li>Soft Macros - configurable, synthesizable, RTL logic blocks which are technology independent (portable between technology nodes). They are directly integrated into the RTL design, then synthesized and place and routed together.
+            </li>
+            <li>Hard Macros - fixed (not configurable), technology dependent highly optimized blocks provide by a foundry or IP manufacturing company which are already synthesized and run through place and route. Hard macros are essentially black boxes exposing only pins to the external design. Analog blocks are delivered as hard macros.
+          </li>
+        </ul>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-2-2" data-topic-number="2.2">Support Files for Macros</h4>
+          <p>Hard macros are delivered a GDS and/or a collection of specific files containing information necessary to integrate them into a design. These files are collateral from the design flow (synthesis and PAR) of the individual macros itself.</p>
+          <div class="table-wrap">
+            <table class="manual-table gcd-table sram-views">
+              <thead>
+                <tr>
+                  <th scope="col"><strong>View</strong></th>
+                  <th scope="col"><strong>Use in this experiment</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>.v</td>
+                  <td>Behavioral model for RTL and gate-level simulation</td>
+                </tr>
+                <tr>
+                  <td>.lib</td>
+                  <td>Corner-specific timing and power for synthesis and STA</td>
+                </tr>
+                <tr>
+                  <td>.lef</td>
+                  <td>Macro boundary, pin geometry and routing obstructions</td>
+                </tr>
+                <tr>
+                  <td>.gds</td>
+                  <td>Detailed macro layout merged into the final GDS</td>
+                </tr>
+                <tr>
+                  <td>.spice</td>
+                  <td>Transistor-level netlist for macro verification</td>
+                </tr>
+                <tr>
+                  <td>.def</td>
+                  <td>Top-level placement and routing exchange</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="manual-section-card" id="lab-4-generate-sram">
+          <h3 id="lab-4-generate-sram-heading" data-topic-number="3" data-topic-target="lab-4-generate-sram">Generate the SRAM Macro</h3>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-3-1" data-topic-number="3.1">SRAM configuration</h4>
+          <p>The specifications for the SRAM are contained in the name: sram22_64x32m4w8 (the &quot;64x32&quot; specifies the SRAM is 64 entries deep and each entry is 32-bits wide). This is a single-port read/write SRAM block which is often written as 1RW SRAM.</p>
+          <p>This means there is a 6-bit address for selecting one 32-bit entry. To write to the SRAM, we must set the write enable (we) signal high. The write mask port (wmask) allows us to select which bytes we want to write. For example, if we want to write to bits 31:24 and 7:0, we would set wmask = 4&#x27;b1001.</p>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-3-2" data-topic-number="3.2">Generate the views using SRAM22</h4>
+          <p>Generate sram22_64x32m4w8 by following the <a href="https://sram22.com/docs/quickstart/" target="_blank" rel="noopener noreferrer">SRAM22 installation and generation guide</a>. Retain the generated macro views, configuration, scripts and log, and record the generator revision and library-model source.</p>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-3-3" data-topic-number="3.3">Check the generated interface</h4>
+          <p>Use the <a href="https://sram22.com/docs/interface/pin-list/" target="_blank" rel="noopener noreferrer">SRAM22 interface documentation</a> and <a href="https://sram22.com/docs/tutorial/cadence/" target="_blank" rel="noopener noreferrer">Cadence integration guide</a> to check compatibility with the provided RTL and the generated timing and physical views.</p>
+        </section>
+        <section class="manual-section-card" id="lab-4-rtl-simulation">
+          <h3 id="lab-4-rtl-simulation-heading" data-topic-number="4" data-topic-target="lab-4-rtl-simulation">RTL Simulation in Xcelium</h3>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-4-1" data-topic-number="4.1">Check the provided dot product hardware</h4>
+          <p>Look at the ports declared in src/dot_product.v. In particular, note that:</p>
+          <ul>
+            <li>It has input and output ready-valid interfaces
+            </li>
+            <li>The module expects to be fed two input vectors (a and b) element-by-element
+            </li>
+            <li>The len input indicates vector length. Vectors can be a maximum of 32 elements long
+            </li>
+            <li>Elements from either vector can be fed concurrently
+            </li>
+            <li>All elements from both vectors should be stored in the SRAM prior to computation
+          </li>
+        </ul>
+          <p>The SRAM is logically partitioned for each vector with vector a stored in the top half of the address range, and vector b stored in the bottom half of the address range. In other words, given that the vector index is zero-indexed, the ith entry of a should be stored at address i in the SRAM; the ith entry of b should be stored at address 32+i in the SRAM.</p>
+          <p>Note that the SRAM can only perform one operation per cycle. So if both a and b have data ready to be written, you would need to write a to the SRAM in one cycle, then write b the next cycle (or vice versa).</p>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-4-2" data-topic-number="4.2">Run and inspect simulation</h4>
+          <p>Use Xcelium and the supplied testbench. Compile the generated SRAM behavioral model with the provided RTL. Ensure all tests pass.</p>
+          <p>Expect accepted input values to be written into the two SRAM address ranges. During calculation, reads alternate between vector elements and the accumulator forms the dot product. The result becomes valid when calculation finishes and remains available until accepted. Observe the provided FSM and verify 2*len cycles in CALC for the intended tests; initial SRAM contents need not be zero.</p>
+          <p class="gcd-log-check"><strong>CHECK BEFORE CONTINUING  Resolve compile/elaboration errors, undriven SRAM controls and test failures. Save the simulation log and waveform evidence.</strong></p>
+        </section>
+        <section class="manual-section-card" id="lab-4-synthesis">
+          <h3 id="lab-4-synthesis-heading" data-topic-number="5" data-topic-target="lab-4-synthesis">Synthesis in Genus</h3>
+          <p>Perform synthesis in Genus at 20 ns (50 MHz), with 0.1 ns clock uncertainty. Preserve exactly one SRAM macro, exclude its behavioral model from synthesis, and do not insert scan chains.</p>
+          <p>Use <code>[STANDARD_CELL_LIBRARY]</code>, <code>[STANDARD_CELL_LIB_FILES]</code> and <code>[SRAM_LIB_FILES]</code>. Configure <code>[SETUP_CORNER]</code>, <code>[HOLD_CORNER]</code>, <code>[POWER_CORNER]</code> and <code>[RC_CORNER]</code>. Check the PVT information inside the selected .lib files.</p>
+          <p>Physical setup files: <code>[TECH_LEF]</code>, <code>[STANDARD_CELL_LEFS]</code>, <code>[RC_EXTRACTION_FILES]</code>, <code>[GDS_LAYER_MAP]</code>, <code>[STANDARD_CELL_GDS_FILES]</code>, <code>[DRC_DECKS]</code> and <code>[POWER_RAIL_SETUP_FILES]</code>.</p>
+          <p>Save all scripts, SDC, mapped netlist, database, reports and logs. Check the log for synthesis errors and unresolved macro references.</p>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-equivalence" data-topic-number="5.1">Equivalence checking</h4>
+          <p>Run Conformal equivalence checking using Module 7 of the RTL-to-GDSII manual. Compare the provided RTL with the synthesized non-scan netlist, using consistent SRAM models on both sides. Save the .do script, .log, comparison summary and verification report; record the results in the linked Lab 04 tables.</p>
+        </section>
+        <section class="manual-section-card" id="lab-4-place-and-route">
+          <h3 id="lab-4-place-and-route-heading" data-topic-number="6" data-topic-target="lab-4-place-and-route">Place and route PAR</h3>
+          <p>We will now run PAR on your design:</p>
+          <p>Perform the complete RTL to GDS flow, including placement, CTS, routing, timing analysis in Tempus, power and rail analysis, GDS export, DRC and connectivity checks. Use the files and corners specified by the placeholders in Section 5.</p>
+          <p>After PAR finishes, open your final design database in Cadence Innovus. This floorplan has one SRAM instance called sram. Note that you should:</p>
+          <ul>
+            <li>Always generate a placement constraint for hard macros like SRAMs, because Innovus is not able to auto-place them in a valid location most of the time.
+            </li>
+            <li>Ensure that the hierarchical path to the macro instance is specified correctly, otherwise Innovus will not know what to place.
+            </li>
+            <li>Pre-calculate valid locations for the macros. This will involve:
+          <ul>
+            <li>Looking at the LEF file to find out its width and height (<code>[SRAM_WIDTH]</code> × <code>[SRAM_HEIGHT]</code> for sram22_64x32m4w8) to make sure it fits within the core boundary/desired area.
+            </li>
+            <li>Legalizing the x and y coordinates. These generally need to be a multiple of a technology grid to avoid layout rule violations. The most conservative rule of thumb is a multiple of the site height (height of a standard cell row, which is <code>[STANDARD_CELL_SITE_HEIGHT]</code> in this technology).
+            </li>
+            <li>Ensuring that the macros receive power. Place the SRAM beneath <code>[POWER_STRAP_LAYER]</code> power straps and connect its power pins on <code>[SRAM_POWER_PIN_LAYER]</code>.
+          </li>
+        </ul>
+          </li>
+        </ul>
+          <p>You can play around with those constraints to change the SRAM placement to a geometry you like.</p>
+          <p>Finally, we will perform post-PAR gate-level simulation and power estimation.</p>
+          <p>Run the supplied tests in Xcelium at the implementation clock period. Record timing and power results in Section 8. Submit all scripts, reports and logs. Save each frequency/floorplan run and its outputs in a separate directory.</p>
+          <p>Theoretically, if you don’t have any setup/hold time violations, your post-PAR gate-level simulation should pass. However, when are you pushing the timing constraints, the gate-level simulation may not pass.</p>
+          <p class="gcd-log-check"><strong>CHECK BEFORE CONTINUING  Check tool logs for errors and resolve timing, connectivity and physical verification violations.</strong></p>
+        </section>
+        <section class="manual-section-card" id="lab-4-questions">
+          <h3 id="lab-4-questions-heading" data-topic-number="7" data-topic-target="lab-4-questions">Questions</h3>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-7-1" data-topic-number="7.1">Question 1 Understanding SRAMs</h4>
+          <p>For this question, you may find it convenient to reference the sram22_sky130_macros repository. For measured dimensions, pins and behavior, use the exact views generated in Section 3.</p>
+          <p class="sram-question">a) Open the build/ directory. How many SRAM sizes are available? Pick one size and describe what each number in the name of the macro means. The SRAM22 documentation may be helpful.</p>
+          <p class="sram-question">b) Look at one of the SRAM Verilog model (*.v) files. Based on the model, what happens to the dout port when a write operation is performed? Note that other SRAM designs may have different behavior.</p>
+          <p class="sram-question">c) Open one of the SRAM abstract (*.lef) files. Where are the pins located? Which layer are they on? What layer are the power straps on?</p>
+          <p>You can open LEFs in the Innovus GUI. If you want to see the full layout, use KLayout with the matching Sky130 layer setup or an available layout viewer.</p>
+          <p class="sram-question">d) (Ungraded thought experiment #1) SRAM libraries in real process technologies are much larger than the list you see in the build directory. What features do you think are important for real SRAM libraries? Think in terms of number of ports, masking, improving yield, or anything else you can think of. What would these features do to the size of the SRAM macros?</p>
+          <p class="sram-question">e) (Ungraded thought experiment #2) SRAMs should be integrated very densely in a circuit&#x27;s layout. To build large SRAM arrays, often times many SRAM macros are tiled together, abutted on one or more sides. Knowing this, take a guess at how SRAMs are laid out.</p>
+          <p class="sram-question">i) In Sky130, there are only 5 metal layers, but realistically only 4 layers to route on in order to leave the top layer for power distribution. How many layers should a well-designed SRAM macro use (i.e. block off from PAR routing), at maximum?</p>
+          <p class="sram-question">ii) Where should the pins on SRAMs be located, if you want to maximize the ability for them to abut together?</p>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-7-2" data-topic-number="7.2">Question 2 Performance and area optimization</h4>
+          <p class="sram-question">a) Find the maximum clock frequency that gives no timing violations for your design, to the nearest 0.2ns (slack &lt; 0.2ns). Report the final frequency and describe (in English) the critical path.</p>
+          <p>Submit the Xcelium output showing that you pass all tests using your post-PAR design. Set the testbench clock period to the period used for synthesis/PAR.</p>
+          <p class="sram-question">b) The floorplan we&#x27;ve given you has lots of empty space. Adjust the SRAM position and design area bounds to reduce the overall area of your design by 1/2. Make sure that your design is still passing timing. Report the final area used, and submit a screenshot of your post-PAR layout.</p>
+          <p class="sram-question">c) How many cycles does your dot product module take for each of the test cases? Describe two ways to reduce the total cycle count. You don&#x27;t need to implement these changes. You are free to make reasonable modifications to the structure of the problem (e.g. you can change the inputs to be something other than ready/valid interfaces).</p>
+          <p class="sram-question">d) Open your final design&#x27;s floorplan. Identify one or more locations where the SRAM is connected to power and ground, and submit a screenshot in your report.</p>
+        </section>
+        <section class="manual-section-card" id="lab-4-results">
+          <h3 id="lab-4-results-heading" data-topic-number="8" data-topic-target="lab-4-results">Results to Record</h3>
+          <p class="results-entry-guide">
+            Open the
+            <a href="https://uetpk-my.sharepoint.com/:w:/g/personal/rehan_naeem_uet_edu_pk/IQDoCoK554wCQ6zKAULGXAD7Ae0TQ0KYXWPF9MeJMR3H81g?e=ugggah"
+               target="_blank" rel="noopener noreferrer">Word record tables for Labs 01–04</a>.
+            Complete the Lab 04 tables with your recorded results and submit the completed tables
+            with your lab report.
+          </p>
+          <p>Enter units with each value and mark incomplete checks explicitly. Use the same passing period for the last two columns; explain any change. Attach a trial list with each period, setup/hold WNS and pass/fail result. Identify report views and power-comparison assumptions.</p>
+        </section>
+        <section class="manual-section-card" id="lab-4-deliverables">
+          <h3 id="lab-4-deliverables-heading" data-topic-number="9" data-topic-target="lab-4-deliverables">Deliverables</h3>
+          <p>Submit one clearly organized archive containing all scripts, reports and logs from the baseline, frequency-search and compact-floorplan runs. Include the following checklist.</p>
+          <ul class="evidence-checklist">
+            <li><label><input type="checkbox"><span>SRAM generation: sram22.toml, generation/install scripts, generator revision record, generation log, generated macro views and model-source note.</span></label></li>
+            <li><label><input type="checkbox"><span>RTL simulation: Xcelium commands/scripts, file lists, complete test log, waveform evidence, observed memory transactions and cycles for each test.</span></label></li>
+            <li><label><input type="checkbox"><span>Synthesis: all Tcl and SDC files, mapped netlist, area/cell/timing reports, logs, saved database and evidence of exactly one preserved SRAM macro.</span></label></li>
+            <li><label><input type="checkbox"><span>Innovus implementation: initialization/MMMC, floorplan, macro placement, power planning, placement, CTS, routing and export scripts; all stage reports and logs; checkpoints.</span></label></li>
+            <li><label><input type="checkbox"><span>Routed outputs: final netlist, SDC, DEF, SPEF, SDF, complete merged GDS and the final routed database for each reported design.</span></label></li>
+            <li><label><input type="checkbox"><span>Timing and frequency search: Tempus scripts/logs/reports, complete trial list, shortest passing period, next shorter trial, critical-path report and explanation.</span></label></li>
+            <li><label><input type="checkbox"><span>Post-route GLS: simulation scripts, matching models/file lists, SDF annotation summary, complete test logs and waveform evidence at the reported clock period.</span></label></li>
+            <li><label><input type="checkbox"><span>Power and rail analysis: scripts, activity-file references, corner/voltage/window/coverage records, power reports, rail reports and logs, with unavailable models/checks identified.</span></label></li>
+            <li><label><input type="checkbox"><span>Physical verification: connectivity and initial/final DRC reports/logs; screenshots of the routed layout, macro position and SRAM power/ground connections.</span></label></li>
+            <li><label><input type="checkbox"><span>Lab report: completed Lab 04 tables linked in Section 8, answers to Section 7, baseline-versus-optimized comparisons, area-reduction evidence and explanations of accepted warnings or incomplete checks.</span></label></li>
+          </ul>
+          <p><strong>Screenshots support the submission; they do not replace the underlying scripts, reports or logs. Name each run by its period and floorplan variant, and provide a short README explaining how to reproduce it.</strong></p>
+          <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-9-1" data-topic-number="9.1">Technical references</h4>
+          <p><a href="https://github.com/ucb-substrate/sram22" target="_blank" rel="noopener noreferrer">SRAM22 generator and installation instructions</a></p>
+          <p><a href="https://sram22.com/docs/quickstart/" target="_blank" rel="noopener noreferrer">SRAM22 configuration and generation guide</a></p>
+          <p><a href="https://sram22.com/docs/tutorial/cadence/" target="_blank" rel="noopener noreferrer">SRAM22 Cadence integration guide</a></p>
+          <p><a href="https://github.com/ucb-substrate/sram22_sky130_macros" target="_blank" rel="noopener noreferrer">SRAM22 macro catalog</a></p>
+          <p><a href="https://sram22.com/docs/interface/pin-list/" target="_blank" rel="noopener noreferrer">SRAM22 interface and orientation requirements</a></p>
         </section>
       </article>
 
