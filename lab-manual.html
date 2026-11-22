@@ -1648,11 +1648,11 @@
 
 <style id="gcd-section-cards-and-tables">
   /*
-   * Labs 02 and 03 share this presentation.
+   * Labs 02 to 05 share this presentation.
    * Main topics are white cards; subtopics use a quieter inset card.
    * Table styling matches Lab 01, including the blue heading row.
    */
-  :is(#lab-2, #lab-3, #lab-5) > .manual-section-card {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) > .manual-section-card {
     margin: 24px 0;
     padding: 28px;
     border: 1px solid #d6e3f2;
@@ -1661,7 +1661,7 @@
     box-shadow: 0 8px 24px rgba(31, 72, 126, 0.07);
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .gcd-subsection-card {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .gcd-subsection-card {
     margin-top: 22px;
     padding: 20px 22px;
     border: 1px solid #dce7f3;
@@ -1670,11 +1670,11 @@
     background: #f8fbff;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .gcd-subsection-card > h4:first-child {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .gcd-subsection-card > h4:first-child {
     margin-top: 0;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .table-wrap {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .table-wrap {
     margin: 20px 0 8px;
     overflow-x: auto;
     border: 1px solid rgba(47, 102, 220, 0.18);
@@ -1686,114 +1686,114 @@
     isolation: isolate;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table {
     border-top: 0;
     border-bottom: 0;
     font-size: 1rem;
     line-height: 1.5;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table th,
-  :is(#lab-2, #lab-3, #lab-5) .manual-table td {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table th,
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table td {
     padding: 11px 13px;
     text-align: left;
     vertical-align: top;
     overflow-wrap: anywhere;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table thead th {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table thead th {
     overflow-wrap: normal;
     word-break: normal;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table tbody th {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table tbody th {
     color: inherit;
     font-size: inherit;
     font-weight: 650;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table tbody tr:nth-child(even) {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table tbody tr:nth-child(even) {
     background: #f3f7fc;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table tbody tr:hover {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table tbody tr:hover {
     background: #eaf3ff;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .manual-table .results-subgroup th {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table .results-subgroup th {
     padding-block: 8px;
     background: #e6effc;
     color: #204d92;
     font-weight: 800;
   }
 
-  :is(#lab-2, #lab-3, #lab-5) .table-wrap:focus-visible {
+  :is(#lab-2, #lab-3, #lab-4, #lab-5) .table-wrap:focus-visible {
     outline: 3px solid #2f66dc;
     outline-offset: 3px;
   }
 
-  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-5) > .manual-section-card {
+  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-4, #lab-5) > .manual-section-card {
     border-color: #344663;
     background: #142136;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
   }
 
-  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-5) .gcd-subsection-card {
+  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-4, #lab-5) .gcd-subsection-card {
     border-color: #344663;
     border-left-color: #6a96e1;
     background: #192b44;
   }
 
-  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-5) .table-wrap {
+  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-4, #lab-5) .table-wrap {
     border-color: #344663;
     background: #142136;
   }
 
-  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-5) .manual-table tbody tr:nth-child(even) {
+  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table tbody tr:nth-child(even) {
     background: #162237;
   }
 
-  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-5) .manual-table tbody tr:hover {
+  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table tbody tr:hover {
     background: #1d304e;
   }
 
-  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-5) .manual-table .results-subgroup th {
+  html[data-theme="dark"] :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table .results-subgroup th {
     background: #203552;
     color: #c8d9ff;
   }
 
   @media (max-width: 620px) {
-    :is(#lab-2, #lab-3, #lab-5) > .manual-section-card {
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) > .manual-section-card {
       padding: 19px 16px;
       border-radius: 14px;
     }
 
-    :is(#lab-2, #lab-3, #lab-5) .gcd-subsection-card {
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) .gcd-subsection-card {
       padding: 16px 14px;
     }
   }
 
   @media print {
-    :is(#lab-2, #lab-3, #lab-5) > .manual-section-card,
-    :is(#lab-2, #lab-3, #lab-5) .gcd-subsection-card {
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) > .manual-section-card,
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) .gcd-subsection-card {
       padding: 12px;
       box-shadow: none;
       background: #ffffff;
     }
 
-    :is(#lab-2, #lab-3, #lab-5) .table-wrap {
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) .table-wrap {
       overflow: visible;
       border-radius: 0;
       box-shadow: none;
     }
 
-    :is(#lab-2, #lab-3, #lab-5) .manual-table {
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table {
       min-width: 0;
       width: 100%;
       font-size: 9pt;
     }
 
-    :is(#lab-2, #lab-3, #lab-5) .manual-table tr {
+    :is(#lab-2, #lab-3, #lab-4, #lab-5) .manual-table tr {
       break-inside: avoid;
     }
   }
