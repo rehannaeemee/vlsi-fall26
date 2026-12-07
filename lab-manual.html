@@ -3425,7 +3425,7 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
             <li>Perform the complete RTL to GDS flow and determine the maximum clock frequency without timing violations.
           </li>
         </ul>
-          <p>RTL implementation files and testbench files will be provided. Use SkyWater130 PDK (sky130A) with <code>[STANDARD_CELL_LIBRARY]</code>. RTL implementation is not a task in this experiment.</p>
+          <p>RTL implementation files and testbench files will be provided. Use the SkyWater SKY130 PDK (<code>sky130A</code>). RTL implementation is not a task in this experiment.</p>
         </section>
         <section class="manual-section-card" id="lab-4-background">
           <h3 id="lab-4-background-heading" data-topic-number="2" data-topic-target="lab-4-background">Background</h3>
@@ -3513,8 +3513,11 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
         <section class="manual-section-card" id="lab-4-synthesis">
           <h3 id="lab-4-synthesis-heading" data-topic-number="5" data-topic-target="lab-4-synthesis">Synthesis in Genus</h3>
           <p>Perform synthesis in Genus at 20 ns (50 MHz), with 0.1 ns clock uncertainty. Preserve exactly one SRAM macro, exclude its behavioral model from synthesis, and do not insert scan chains.</p>
-          <p>Use <code>[STANDARD_CELL_LIBRARY]</code>, <code>[STANDARD_CELL_LIB_FILES]</code> and <code>[SRAM_LIB_FILES]</code>. Configure <code>[SETUP_CORNER]</code>, <code>[HOLD_CORNER]</code>, <code>[POWER_CORNER]</code> and <code>[RC_CORNER]</code>. Check the PVT information inside the selected .lib files.</p>
-          <p>Physical setup files: <code>[TECH_LEF]</code>, <code>[STANDARD_CELL_LEFS]</code>, <code>[RC_EXTRACTION_FILES]</code>, <code>[GDS_LAYER_MAP]</code>, <code>[STANDARD_CELL_GDS_FILES]</code>, <code>[DRC_DECKS]</code> and <code>[POWER_RAIL_SETUP_FILES]</code>.</p>
+          <ul>
+            <li>Use <code>sky130_fd_sc_hd__ss_100C_1v60.lib</code> for Genus synthesis and for setup analysis in Innovus.</li>
+            <li>Use <code>sky130_fd_sc_hd__ff_n40C_1v95.lib</code> for hold analysis in Innovus.</li>
+          </ul>
+          <p>Load the generated SRAM Liberty model for the selected corner and verify the PVT information in the Liberty files.</p>
           <p>Save all scripts, SDC, mapped netlist, database, reports and logs. Check the log for synthesis errors and unresolved macro references.</p>
           <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-equivalence" data-topic-number="5.1">Equivalence checking</h4>
           <p>Run Conformal equivalence checking using Module 7 of the RTL-to-GDSII manual. Compare the provided RTL with the synthesized non-scan netlist, using consistent SRAM models on both sides. Save the .do script, .log, comparison summary and verification report; record the results in the linked Lab 04 tables.</p>
@@ -3522,7 +3525,13 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
         <section class="manual-section-card" id="lab-4-place-and-route">
           <h3 id="lab-4-place-and-route-heading" data-topic-number="6" data-topic-target="lab-4-place-and-route">Place and route PAR</h3>
           <p>We will now run PAR on your design:</p>
-          <p>Perform the complete RTL to GDS flow, including placement, CTS, routing, timing analysis in Tempus, power and rail analysis, GDS export, DRC and connectivity checks. Use the files and corners specified by the placeholders in Section 5.</p>
+          <p>Perform the complete RTL to GDS flow, including placement, CTS, routing, timing analysis in Tempus, power and rail analysis, GDS export, DRC and connectivity checks. Use the standard-cell Liberty files listed in Section 5.</p>
+          <ul>
+            <li>Load <code>sky130_fd_sc_hd__nom.tlef</code> as the technology LEF.</li>
+            <li>Load <code>sky130_fd_sc_hd.lef</code> as the standard-cell LEF, along with the generated SRAM LEF.</li>
+            <li>Use <code>qrcTechFile</code> from the <code>QRC_Tech</code> directory for parasitic extraction.</li>
+          </ul>
+          <p class="gcd-log-check"><strong>Check the SKY130 routing stack.</strong> SKY130 has five metal layers, <code>met1</code> through <code>met5</code>, plus the <code>li1</code> local interconnect layer below <code>met1</code>. Check the layer types and preferred directions in the technology LEF, and verify the allowed routing range in Innovus before configuring signal routing, I/O pins and power straps. Check the SRAM LEF for pin layers and routing obstructions.</p>
           <p>After PAR finishes, open your final design database in Cadence Innovus. This floorplan has one SRAM instance called sram. Note that you should:</p>
           <ul>
             <li>Always generate a placement constraint for hard macros like SRAMs, because Innovus is not able to auto-place them in a valid location most of the time.
@@ -3531,11 +3540,11 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
             </li>
             <li>Pre-calculate valid locations for the macros. This will involve:
           <ul>
-            <li>Looking at the LEF file to find out its width and height (<code>[SRAM_WIDTH]</code> × <code>[SRAM_HEIGHT]</code> for sram22_64x32m4w8) to make sure it fits within the core boundary/desired area.
+            <li>Read the SRAM width and height from the <code>SIZE</code> statement in its LEF and check that the macro fits inside the core boundary.
             </li>
-            <li>Legalizing the x and y coordinates. These generally need to be a multiple of a technology grid to avoid layout rule violations. The most conservative rule of thumb is a multiple of the site height (height of a standard cell row, which is <code>[STANDARD_CELL_SITE_HEIGHT]</code> in this technology).
+            <li>Check the manufacturing grid in the technology LEF and legalize the macro coordinates in Innovus.
             </li>
-            <li>Ensuring that the macros receive power. Place the SRAM beneath <code>[POWER_STRAP_LAYER]</code> power straps and connect its power pins on <code>[SRAM_POWER_PIN_LAYER]</code>.
+            <li>Place the SRAM where the power straps can connect to its power and ground pins. Use the pin layers defined in the SRAM LEF.
           </li>
         </ul>
           </li>
@@ -3556,7 +3565,7 @@ In VLSI design, manually checking DRC is impractical due to the vast number of w
           <p>You can open LEFs in the Innovus GUI. If you want to see the full layout, use KLayout with the matching Sky130 layer setup or an available layout viewer.</p>
           <p class="sram-question">d) (Ungraded thought experiment #1) SRAM libraries in real process technologies are much larger than the list you see in the build directory. What features do you think are important for real SRAM libraries? Think in terms of number of ports, masking, improving yield, or anything else you can think of. What would these features do to the size of the SRAM macros?</p>
           <p class="sram-question">e) (Ungraded thought experiment #2) SRAMs should be integrated very densely in a circuit&#x27;s layout. To build large SRAM arrays, often times many SRAM macros are tiled together, abutted on one or more sides. Knowing this, take a guess at how SRAMs are laid out.</p>
-          <p class="sram-question">i) In Sky130, there are only 5 metal layers, but realistically only 4 layers to route on in order to leave the top layer for power distribution. How many layers should a well-designed SRAM macro use (i.e. block off from PAR routing), at maximum?</p>
+          <p class="sram-question">i) Assume <code>met5</code> is reserved for power distribution and <code>met1</code> through <code>met4</code> are available for signal routing. How many of those layers should a well-designed SRAM macro block at most?</p>
           <p class="sram-question">ii) Where should the pins on SRAMs be located, if you want to maximize the ability for them to abut together?</p>
           <h4 class="gcd-subheading gcd-outline-heading" id="lab-4-section-7-2" data-topic-number="7.2">Question 2 Performance and area optimization</h4>
           <p class="sram-question">a) Find the maximum clock frequency that gives no timing violations for your design, to the nearest 0.2ns (slack &lt; 0.2ns). Report the final frequency and describe (in English) the critical path.</p>
